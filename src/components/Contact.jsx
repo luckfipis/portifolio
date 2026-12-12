@@ -19,8 +19,8 @@ const LINKS = [
   },
   {
     label: 'E-mail',
-    value: 'lucassampe.ldsp@gmail.com',
-    href: 'mailto:lucassampe.ldsp@gmail.com',
+    value: 'lucasampe.ldsp@gmail.com',
+    href: 'mailto:lucasampe.ldsp@gmail.com',
   },
 ];
 
