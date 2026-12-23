@@ -1,65 +1,26 @@
-# Portfólio — Lucas dos Santos Pereira
+# Portfólio de Lucas Pereira
 
-> Desenvolvedor Front-end · Osasco, SP
+[Abrir o site](https://luckfipis.github.io/portifolio/)
 
-🔗 **Site publicado:** [luckfipis.github.io/portfolio](https://luckfipis.github.io/portifolio/)
+![Capa do portfólio](public/capa.png)
 
----
+Cada projeto aparece junto do trabalho em que o problema surgiu: expedição, vendas, seguros e entregas.
 
-## Sobre
+## Escolhas
 
-Portfólio pessoal com tema claro/escuro, construído em React e CSS Modules. Tipografia em Fraunces (display serifado, com itálico expressivo) + Inter (corpo). Paleta grafite + violeta elétrico.
+- **Pouca coisa na tela.** A versão anterior tinha cursor animado, contadores e barras de porcentagem. Saíram, porque atrasavam a leitura e não diziam nada sobre os projetos.
+- **Uma lista só.** Os projetos ficam em `src/projetos.ts`. Para lançar um novo, basta acrescentar um item e uma imagem.
+- **Tema claro e escuro.** Segue o sistema e lembra da escolha de quem visita.
+- **Vite no lugar do Create React App**, que parou de receber novidades, e TypeScript no lugar de JavaScript.
 
----
-
-## Funcionalidades
-
-- **Tema claro/escuro** com persistência em `localStorage`, sem flash ao recarregar
-- **Cursor customizado** que segue o mouse e reage ao passar sobre links/botões (desabilitado automaticamente em touch)
-- **Parallax sutil** no retrato e no blob de fundo da Hero, ativado pelo scroll
-- **Tilt 3D** nos cards de projeto — inclinam suavemente seguindo a posição do mouse
-- **Contadores animados** na seção de números, disparados ao entrar na viewport
-- **Barras de progresso animadas** nas skills
-- Scroll reveal em seções e cards
-- Totalmente responsivo
-
----
-
-## Como rodar localmente
+## Como rodar
 
 ```bash
 npm install
-npm start
+npm run dev
+npm test
 ```
 
-Acesse `http://localhost:3000`.
+Cada envio para a `main` roda os testes e publica no GitHub Pages.
 
----
-
-## Deploy
-
-Automático via GitHub Actions a cada push na `main`.
-
-1. `Settings → Pages → Source → GitHub Actions`
-2. `git push origin main`
-
----
-
-## Projetos apresentados
-
-| Projeto | Descrição | Stack |
-|---------|-----------|-------|
-| **Pipeline CI/CD** | Pipeline completa com GitHub Actions | Next.js, Jest, ESLint |
-| **Diário de Bordo** | PWA com suporte offline e localStorage | PWA, Service Worker, Vanilla JS |
-| **Performance Web** | Otimização Lighthouse de 51 → 98 | HTML, CSS, Core Web Vitals |
-| **Micro Frontends** | 3 apps React integrados via Module Federation | React, Webpack, Monorepo |
-
----
-
-## Tecnologias do portfólio
-
-- **React 18** — hooks, context API (tema)
-- **CSS Modules** — estilos modulares com CSS variables para os temas
-- **Intersection Observer** — scroll reveal, contadores e barras animadas
-- **requestAnimationFrame** — cursor customizado e parallax
-- **GitHub Actions + Pages** — CI/CD e hospedagem
+Feito com React, TypeScript, Vite e Vitest. Desenvolvido com ajuda de IA (Claude Code).
