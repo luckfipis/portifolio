@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lucas Pereira, desenvolvedor front-end júnior em React e TypeScript</title>
+    <meta name="description" content="Desenvolvedor front-end em Osasco, SP. Já trabalhei com expedição, metas de loja e seguros, e faço sistemas para esse trabalho com React e TypeScript." />
+    <link rel="canonical" href="https://luckfipis.github.io/portifolio/" />
+    <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#4b28c6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://luckfipis.github.io/portifolio/" />
+    <meta property="og:title" content="Lucas Pereira, desenvolvedor front-end" />
+    <meta property="og:description" content="Já trabalhei na expedição, cuidei das metas de uma loja e vendi seguros. Hoje faço sistemas para esse trabalho." />
+    <meta property="og:image" content="https://luckfipis.github.io/portifolio/capa.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Antes de tudo, para a página não piscar no tema errado.
+      let tema
+      try { tema = localStorage.getItem('portfolio-theme') } catch {}
+      document.documentElement.dataset.theme = tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
