@@ -85,7 +85,7 @@ export const PRINCIPAIS: Projeto[] = [
     nome: 'API de pedidos de delivery',
     origem: 'Eu montava rota de entrega com vários pedidos ao mesmo tempo.',
     resumo: 'Recebe o pedido, cobra a entrega pela distância e acompanha até chegar no cliente. Não deixa pular etapa.',
-    decisao: 'A primeira versão aceitava entregar em Tóquio e cobrava R$ 27.807,89. Fui atrás dos erros, corrigi com teste e deixei tudo no histórico do Git.',
+    decisao: 'A primeira versão aceitava entregar em Tóquio e cobrava R$ 27.807,89. Fui atrás dos erros, corrigi com teste e deixei tudo no histórico do Git.',
     tecnologias: ['Python', 'FastAPI', 'SQLAlchemy', 'Docker'],
     cor: '#23262e',
     telas: [
