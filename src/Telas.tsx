@@ -2,13 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import { poucoMovimento } from './movimento'
 import type { Projeto } from './projetos'
 
-const TEMPO = 3200
+const TEMPO = 3600
 
-/** Mostra o projeto funcionando. Só troca sozinho enquanto está visível, e para de vez quando a pessoa escolhe uma tela. */
-export function Telas({ projeto, parada }: { projeto: Projeto; parada: boolean }) {
+/**
+ * O projeto funcionando: telas que se alternam ou o próprio site, aberto aqui dentro.
+ * As telas só giram enquanto estão visíveis e param de vez quando a pessoa escolhe uma.
+ */
+export function Telas({ projeto }: { projeto: Projeto }) {
   const [atual, setAtual] = useState(0)
   const [escolheu, setEscolheu] = useState(false)
   const [visivel, setVisivel] = useState(false)
+  const [usando, setUsando] = useState(false)
   const caixa = useRef<HTMLDivElement>(null)
   const quantas = projeto.telas.length
 
@@ -19,7 +23,7 @@ export function Telas({ projeto, parada }: { projeto: Projeto; parada: boolean }
     return () => olho.disconnect()
   }, [])
 
-  const girando = visivel && !parada && !escolheu && !poucoMovimento()
+  const girando = visivel && !escolheu && !usando && !poucoMovimento()
   useEffect(() => {
     if (!girando) return
     const relogio = setInterval(() => setAtual((n) => (n + 1) % quantas), TEMPO)
@@ -27,25 +31,47 @@ export function Telas({ projeto, parada }: { projeto: Projeto; parada: boolean }
   }, [girando, quantas])
 
   return (
-    <div className="telas" ref={caixa}>
-      <div className="visor">
-        {projeto.telas.map((tela, i) => (
-          <div key={tela.rotulo} className="tela" data-ativa={i === atual} aria-hidden={i !== atual}>
-            {'imagem' in tela ? (
-              <img src={tela.imagem} alt={tela.descricao} width={1120} height={700} loading="lazy" />
-            ) : (
-              <div className="terminal">
-                <pre>{tela.pedido}</pre>
-                <pre className="resposta" data-ok={tela.status.startsWith('2')}><b>{tela.status}</b>{'\n'}{tela.resposta}</pre>
-              </div>
-            )}
-          </div>
-        ))}
+    <div className="telas" ref={caixa} data-terminal={!projeto.site}>
+      <div className="comandos">
+        <div className="seletor" role="group" aria-label={`Telas de ${projeto.nome}`}>
+          {projeto.telas.map((tela, i) => (
+            <button
+              key={tela.rotulo}
+              aria-pressed={!usando && i === atual}
+              data-girando={girando}
+              onClick={() => {
+                setAtual(i)
+                setEscolheu(true)
+                setUsando(false)
+              }}
+            >
+              {tela.rotulo}
+            </button>
+          ))}
+        </div>
+        {projeto.site && (
+          <button className="usar" aria-pressed={usando} onClick={() => setUsando(!usando)}>
+            {usando ? 'Voltar às telas' : 'Usar aqui mesmo'}
+          </button>
+        )}
       </div>
-      <div className="seletor" role="group" aria-label={`Telas de ${projeto.nome}`}>
-        {projeto.telas.map((tela, i) => (
-          <button key={tela.rotulo} aria-pressed={i === atual} data-girando={girando} onClick={() => { setAtual(i); setEscolheu(true) }}>{tela.rotulo}</button>
-        ))}
+      <div className="visor">
+        {usando && projeto.site ? (
+          <iframe src={projeto.site} title={`${projeto.nome} funcionando`} />
+        ) : (
+          projeto.telas.map((tela, i) => (
+            <div key={tela.rotulo} className="tela" data-ativa={i === atual} aria-hidden={i !== atual}>
+              {'imagem' in tela ? (
+                <img src={tela.imagem} alt={tela.descricao} width={1280} height={800} loading="lazy" />
+              ) : (
+                <div className="terminal">
+                  <pre>{tela.pedido}</pre>
+                  <pre className="resposta" data-ok={tela.status.startsWith('2')}><b>{tela.status}</b>{'\n'}{tela.resposta}</pre>
+                </div>
+              )}
+            </div>
+          ))
+        )}
       </div>
     </div>
   )
