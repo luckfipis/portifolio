@@ -17,8 +17,8 @@ export function Contato() {
     <section className="contato" id="contato" aria-labelledby="titulo-contato">
       <div className="largura">
         <div>
-          <h2 id="titulo-contato">Tem uma vaga júnior ou de estágio?</h2>
-          <p>Front-end ou full stack, remoto ou na região de São Paulo e Osasco.</p>
+          <h2 id="titulo-contato">Tem vaga júnior ou estágio? Me chama.</h2>
+          <p>Pode ser front-end ou full stack. Trabalho remoto ou aqui por São Paulo e Osasco.</p>
           <div className="acoes">
             <a className="botao contorno" href={LINKEDIN}>LinkedIn</a>
             <a className="botao contorno" href={GITHUB}>GitHub</a>
@@ -31,10 +31,10 @@ export function Contato() {
           </dl>
           <a className="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <span className="barras" aria-hidden="true" />
-          <button className="botao cheio" onClick={copiar}>Copiar e-mail</button>
+          <button className="botao azul" onClick={copiar}>Copiar e-mail</button>
           <p role="status">
             {copia === 'ok' && <span className="carimbo">E-mail copiado</span>}
-            {copia === 'falhou' && 'Não deu para copiar. Selecione o e-mail acima.'}
+            {copia === 'falhou' && 'Não consegui copiar. Seleciona o e-mail ali em cima.'}
           </p>
         </div>
       </div>

@@ -31,14 +31,14 @@ export interface Projeto {
   site?: string
 }
 
-/** Para lançar um projeto novo: ponha as imagens em src/imagens e acrescente um item no começo desta lista. */
+/** Projeto novo: imagens em src/imagens e mais um item no começo desta lista. */
 export const PRINCIPAIS: Projeto[] = [
   {
     id: 'expedicao',
     nome: 'Painel de expedição',
-    origem: 'Trabalho com expedição em um centro de distribuição.',
-    resumo: 'Mostra quais pedidos vão perder o caminhão, para a equipe saber o que separar primeiro.',
-    decisao: 'A situação de cada pedido depende da hora. Por isso ela é calculada, nunca guardada, e os testes conferem qualquer horário.',
+    origem: 'Do meu trabalho com expedição, num centro de distribuição.',
+    resumo: 'Caminhão sai na hora marcada, com ou sem o pedido. O painel mostra quais estão para perder a saída, e a equipe começa por eles.',
+    decisao: 'Não guardo se o pedido está atrasado, porque isso muda a cada minuto. O painel calcula na hora, e nos testes eu escolho o horário que quiser.',
     tecnologias: ['React', 'TypeScript', 'Vitest'],
     cor: '#0f3557',
     telas: [
@@ -52,9 +52,9 @@ export const PRINCIPAIS: Projeto[] = [
   {
     id: 'seguros',
     nome: 'Abrigo, cotação de seguros',
-    origem: 'Liderei a venda de seguros em uma loja e treinei a equipe nas coberturas.',
-    resumo: 'Cotação de casa, carro e saúde que mostra o preço e também quanto a pessoa ainda paga se algo acontecer.',
-    decisao: 'Os três seguros usam as mesmas telas. Para criar outro, basta um arquivo de regras e um desenho, e os testes gerais já conferem.',
+    origem: 'Eu liderava a venda de seguros numa loja e treinava a equipe nas coberturas.',
+    resumo: 'Você cota casa, carro ou saúde e vê o preço. Vê também quanto ainda sai do seu bolso se der algum problema.',
+    decisao: 'As telas são as mesmas para os três seguros. Se eu quiser um quarto, escrevo as regras dele num arquivo, faço o desenho e os testes já pegam.',
     tecnologias: ['React', 'TypeScript', 'Testing Library'],
     cor: '#0c4a43',
     telas: [
@@ -67,9 +67,9 @@ export const PRINCIPAIS: Projeto[] = [
   {
     id: 'rastreio',
     nome: 'Trajeto, rastreio de encomendas',
-    origem: 'Cuidei de entregas e atendi clientes pelo WhatsApp por seis anos.',
-    resumo: 'Traduz os status da transportadora para palavras simples, diz o que fazer quando algo dá errado e mostra a rota no mapa.',
-    decisao: 'Só falha de conexão faz a consulta se repetir. Quem digita um CEP que não existe recebe a resposta na hora.',
+    origem: 'Passei seis anos cuidando de entrega e atendendo cliente no WhatsApp.',
+    resumo: 'Ninguém entende status de transportadora. Aqui ele vira português normal, com o mapa da rota e o que fazer quando a entrega dá errado.',
+    decisao: 'Se a internet cai, ele tenta de novo sozinho. Se o CEP não existe, nem insiste: avisa na hora.',
     tecnologias: ['React', 'TypeScript', 'TanStack Query', 'Leaflet'],
     cor: '#87331a',
     telas: [
@@ -83,11 +83,11 @@ export const PRINCIPAIS: Projeto[] = [
   {
     id: 'api',
     nome: 'API de pedidos de delivery',
-    origem: 'Planejei rotas com vários pedidos ao mesmo tempo.',
-    resumo: 'Cria o pedido, calcula a taxa de entrega pela distância e controla cada etapa até a porta do cliente.',
-    decisao: 'A primeira versão cobrava R$ 27.807,89 por uma entrega de São Paulo a Tóquio. Cada problema ganhou correção e teste, e o histórico mostra um por um.',
+    origem: 'Eu montava rota de entrega com vários pedidos ao mesmo tempo.',
+    resumo: 'Recebe o pedido, cobra a entrega pela distância e acompanha até chegar no cliente. Não deixa pular etapa.',
+    decisao: 'A primeira versão aceitava entregar em Tóquio e cobrava R$ 27.807,89. Fui atrás dos erros, corrigi com teste e deixei tudo no histórico do Git.',
     tecnologias: ['Python', 'FastAPI', 'SQLAlchemy', 'Docker'],
-    cor: '#2b2150',
+    cor: '#23262e',
     telas: [
       {
         rotulo: 'Criar',
@@ -113,10 +113,10 @@ export const PRINCIPAIS: Projeto[] = [
 ]
 
 export const OUTROS = [
-  { nome: 'Pokédex por geração', resumo: '1.025 Pokémon com busca, jogo diário e montador de times.', site: `${SITE}/pokedex-geracoes/`, codigo: `${GITHUB}/pokedex-geracoes` },
-  { nome: 'PetExpress', resumo: 'Protótipo de transporte de pets, com agendamento em 3 passos e mapa.', site: `${SITE}/petexpress/`, codigo: `${GITHUB}/petexpress` },
-  { nome: 'Performance Web', resumo: 'Página otimizada de 51 para 98 pontos no Lighthouse.', site: `${SITE}/performance-web/`, codigo: `${GITHUB}/performance-web` },
-  { nome: 'Micro Frontends', resumo: 'Cardápio dividido em três aplicações React que conversam por eventos.', site: `${SITE}/microfrontends/container/`, codigo: `${GITHUB}/microfrontends` },
-  { nome: 'Pipeline CI/CD', resumo: 'Lint, testes, build e publicação automáticos com GitHub Actions.', site: `${SITE}/cicd-pipeline/`, codigo: `${GITHUB}/cicd-pipeline` },
-  { nome: 'Diário de Bordo', resumo: 'Aplicativo que funciona sem internet e pode ser instalado no celular.', site: `${SITE}/diario-de-bordo/`, codigo: `${GITHUB}/diario-de-bordo` },
+  { nome: 'Pokédex por geração', resumo: 'Tem os 1.025 Pokémon, um jogo por dia e dá para montar seu time.', site: `${SITE}/pokedex-geracoes/`, codigo: `${GITHUB}/pokedex-geracoes` },
+  { nome: 'PetExpress', resumo: 'Protótipo para agendar o transporte do seu bicho, com mapa.', site: `${SITE}/petexpress/`, codigo: `${GITHUB}/petexpress` },
+  { nome: 'Performance Web', resumo: 'Peguei uma página com 51 pontos no Lighthouse e levei para 98.', site: `${SITE}/performance-web/`, codigo: `${GITHUB}/performance-web` },
+  { nome: 'Micro Frontends', resumo: 'Um cardápio feito de três aplicações React separadas, que conversam por eventos.', site: `${SITE}/microfrontends/container/`, codigo: `${GITHUB}/microfrontends` },
+  { nome: 'Pipeline CI/CD', resumo: 'Mandei o código, o GitHub Actions testa e publica sozinho.', site: `${SITE}/cicd-pipeline/`, codigo: `${GITHUB}/cicd-pipeline` },
+  { nome: 'Diário de Bordo', resumo: 'Dá para instalar no celular e usar sem internet.', site: `${SITE}/diario-de-bordo/`, codigo: `${GITHUB}/diario-de-bordo` },
 ]
