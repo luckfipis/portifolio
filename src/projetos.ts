@@ -3,6 +3,8 @@ import bipe2 from './imagens/bipe-2.webp'
 import expedicao1 from './imagens/expedicao-1.webp'
 import expedicao2 from './imagens/expedicao-2.webp'
 import expedicao3 from './imagens/expedicao-3.webp'
+import metas1 from './imagens/metas-1.webp'
+import metas2 from './imagens/metas-2.webp'
 import rastreio1 from './imagens/rastreio-1.webp'
 import rastreio2 from './imagens/rastreio-2.webp'
 import rastreio3 from './imagens/rastreio-3.webp'
@@ -35,6 +37,21 @@ export interface Projeto {
 
 /** Projeto novo: imagens em src/imagens e mais um item no começo desta lista. */
 export const PRINCIPAIS: Projeto[] = [
+  {
+    id: 'metas',
+    nome: 'Na Medida, metas da loja',
+    origem: 'Fiz uma planilha de metas no Excel, e todas as lojas da rede onde eu trabalhava passaram a usar.',
+    resumo: 'O painel diz quanto a loja precisa vender hoje para bater a meta do mês. Sábado pesa mais, e o que ficou para trás entra na conta.',
+    decisao: 'Cada visitante ganha uma loja só dele no banco. Você pode registrar e apagar vendas à vontade, sem mexer nos dados de mais ninguém.',
+    tecnologias: ['Next.js', 'TypeScript', 'PostgreSQL', 'Vitest'],
+    cor: '#24305e',
+    telas: [
+      { rotulo: 'Meta de hoje', imagem: metas1, descricao: 'Uma fita métrica amarela mostra que a loja vendeu 88% da meta. Faltam R$ 2.195 para a meta de hoje.' },
+      { rotulo: 'Equipe', imagem: metas2, descricao: 'O gráfico de cada dia, a parte de cada vendedor na meta e o formulário para registrar uma venda.' },
+    ],
+    codigo: `${GITHUB}/metas-loja`,
+    site: 'https://metas-loja.vercel.app/',
+  },
   {
     id: 'bipe',
     nome: 'Bipe, contagem de estoque',

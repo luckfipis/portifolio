@@ -16,7 +16,7 @@ export const EXPERIENCIA = [
     empresa: 'Caedu',
     periodo: '2024 a 2026',
     feito: 'Fiz uma planilha de metas no Excel e todas as lojas da rede passaram a usar. Virei líder de 3 pessoas, e logo depois a loja chegou ao 2º lugar em venda de seguros.',
-    virou: ['seguros'],
+    virou: ['metas', 'seguros'],
   },
   {
     cargo: 'Operador logístico',
