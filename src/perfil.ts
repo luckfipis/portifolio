@@ -2,12 +2,13 @@ export const EMAIL = 'lucasampe.ldsp@gmail.com'
 export const GITHUB = 'https://github.com/luckfipis'
 export const LINKEDIN = 'https://www.linkedin.com/in/lucas-dos-santos-pereira-172a4b1b2/'
 
+/** Da mais antiga para a mais nova, porque a tela mostra um caminho. */
 export const EXPERIENCIA = [
   {
-    cargo: 'Operador logístico',
-    empresa: 'Mercado Livre',
-    periodo: '2026 até hoje',
-    feito: 'Recebimento, triagem e expedição em um centro de distribuição, com metas de prazo e qualidade.',
+    cargo: 'Vendas e apoio à logística',
+    empresa: 'Belieze Modas',
+    periodo: '2018 a 2024',
+    feito: 'Atendimento pelo WhatsApp, controle de estoque e planejamento de rotas e entregas.',
   },
   {
     cargo: 'Líder de produtos financeiros',
@@ -16,10 +17,10 @@ export const EXPERIENCIA = [
     feito: 'Criei uma planilha de metas que passou a ser usada por todas as lojas da rede. Liderei 3 pessoas, e a loja chegou ao 2º lugar em vendas de seguros.',
   },
   {
-    cargo: 'Vendas e apoio à logística',
-    empresa: 'Belieze Modas',
-    periodo: '2018 a 2024',
-    feito: 'Atendimento pelo WhatsApp, controle de estoque e planejamento de rotas e entregas.',
+    cargo: 'Operador logístico',
+    empresa: 'Mercado Livre',
+    periodo: '2026 até hoje',
+    feito: 'Recebimento, triagem e expedição em um centro de distribuição, com metas de prazo e qualidade.',
   },
 ]
 
