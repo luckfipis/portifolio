@@ -5,6 +5,9 @@ import { App } from './App'
 import { EMAIL } from './perfil'
 import { OUTROS, PRINCIPAIS } from './projetos'
 
+// O jsdom não desenha a página, então não tem rolagem.
+Element.prototype.scrollIntoView = () => {}
+
 afterEach(cleanup)
 
 it('mostra todos os projetos com link para o código', () => {
@@ -40,5 +43,33 @@ it('copia o e-mail e avisa', async () => {
   render(<App />)
   await pessoa.click(screen.getByRole('button', { name: 'Copiar e-mail' }))
   expect(await navigator.clipboard.readText()).toBe(EMAIL)
-  expect(screen.getByRole('status').textContent).toBe('E-mail copiado.')
+  expect(screen.getByRole('status').textContent).toBe('E-mail copiado')
+})
+
+it('todas as caixas da esteira que levam a um projeto têm destino na página', () => {
+  const { container } = render(<App />)
+  const links = container.querySelectorAll('.esteira ul:first-child a[href^="#"]')
+  expect(links).toHaveLength(PRINCIPAIS.length)
+  for (const link of links) expect(container.querySelector(link.getAttribute('href')!)).not.toBeNull()
+})
+
+it('a cópia da esteira não aparece para o teclado nem para o leitor de tela', () => {
+  render(<App />)
+  expect(screen.getAllByRole('link', { name: /Pokédex por geração\s*Outro projeto/i })).toHaveLength(1)
+})
+
+it('dá para parar o movimento', async () => {
+  const { container } = render(<App />)
+  await userEvent.click(screen.getByRole('button', { name: 'Parar movimento' }))
+  expect(container.querySelector('.esteira')).toHaveProperty('dataset.parada', 'true')
+  expect(screen.getByRole('button', { name: 'Ligar movimento' })).toBeDefined()
+})
+
+it('escolher uma tela mostra só ela', async () => {
+  render(<App />)
+  const [primeiro] = PRINCIPAIS
+  const segunda = primeiro!.telas[1]!
+  await userEvent.click(screen.getByRole('button', { name: segunda.rotulo }))
+  expect(screen.getByRole('img', { name: 'descricao' in segunda ? segunda.descricao : '' })).toBeDefined()
+  expect(screen.getByRole('button', { name: segunda.rotulo }).getAttribute('aria-pressed')).toBe('true')
 })
