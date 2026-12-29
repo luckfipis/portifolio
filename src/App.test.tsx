@@ -2,7 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it } from 'vitest'
 import { App } from './App'
-import { EMAIL } from './perfil'
+import { EMAIL, EXPERIENCIA } from './perfil'
 import { OUTROS, PRINCIPAIS } from './projetos'
 
 // O jsdom não desenha a página, então não tem rolagem.
@@ -46,23 +46,27 @@ it('copia o e-mail e avisa', async () => {
   expect(screen.getByRole('status').textContent).toBe('E-mail copiado')
 })
 
-it('todas as caixas da esteira que levam a um projeto têm destino na página', () => {
-  const { container } = render(<App />)
-  const links = container.querySelectorAll('.esteira ul:first-child a[href^="#"]')
-  expect(links).toHaveLength(PRINCIPAIS.length)
-  for (const link of links) expect(container.querySelector(link.getAttribute('href')!)).not.toBeNull()
+it('cada trabalho aponta para projetos que existem', () => {
+  const ids = PRINCIPAIS.map((p) => p.id)
+  for (const { virou } of EXPERIENCIA) {
+    expect(virou.length).toBeGreaterThan(0)
+    for (const id of virou) expect(ids).toContain(id)
+  }
 })
 
-it('a cópia da esteira não aparece para o teclado nem para o leitor de tela', () => {
+it('sem 3D no navegador, mostra a foto', async () => {
   render(<App />)
-  expect(screen.getAllByRole('link', { name: /Pokédex por geração\s*Outro projeto/i })).toHaveLength(1)
+  expect(await screen.findByRole('img', { name: 'Lucas Pereira' })).toBeDefined()
 })
 
-it('dá para parar o movimento', async () => {
-  const { container } = render(<App />)
-  await userEvent.click(screen.getByRole('button', { name: 'Parar movimento' }))
-  expect(container.querySelector('.esteira')).toHaveProperty('dataset.parada', 'true')
-  expect(screen.getByRole('button', { name: 'Ligar movimento' })).toBeDefined()
+it('abre o site do projeto dentro da página e volta', async () => {
+  render(<App />)
+  const primeiro = PRINCIPAIS[0]!
+  expect(screen.queryByTitle(/funcionando/)).toBeNull()
+  await userEvent.click(screen.getAllByRole('button', { name: 'Usar aqui mesmo' })[0]!)
+  expect(screen.getByTitle(`${primeiro.nome} funcionando`).getAttribute('src')).toBe(primeiro.site)
+  await userEvent.click(screen.getByRole('button', { name: 'Voltar às telas' }))
+  expect(screen.queryByTitle(/funcionando/)).toBeNull()
 })
 
 it('escolher uma tela mostra só ela', async () => {
