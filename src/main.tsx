@@ -1,7 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/gabarito/wght.css'
-import '@fontsource-variable/onest/wght.css'
+import '@fontsource-variable/archivo/wdth.css'
 import { App } from './App'
 import './estilos.css'
 
