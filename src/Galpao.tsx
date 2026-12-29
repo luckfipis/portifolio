@@ -44,12 +44,14 @@ export function Galpao() {
 
   return (
     <>
-      <div className="palco" ref={palco} role="img" aria-label="Crachá de Lucas Pereira, desenvolvedor front-end, com foto, na frente de caixas de papelão com os nomes dos projetos." />
+      <div className="palco" hidden={estado === 'sem3d'} ref={palco} role="img" aria-label="Crachá de Lucas Pereira, desenvolvedor front-end, com foto, na frente de caixas de papelão com os nomes dos projetos." />
       {estado === 'sem3d' && <img className="foto-simples" src={lucas} alt="Lucas Pereira" width={640} height={820} />}
-      <p className="dica" data-pronta={estado === 'pronta'}>
-        Pode pegar as caixas e jogar. Se clicar, abre o projeto.{' '}
-        <button onClick={() => cena.current?.soltar()} disabled={estado !== 'pronta'}>Derrubar tudo de novo</button>
-      </p>
+      {estado !== 'sem3d' && (
+        <p className="dica" data-pronta={estado === 'pronta'}>
+          Pode pegar as caixas e jogar. Se clicar, abre o projeto.{' '}
+          <button onClick={() => cena.current?.soltar()} disabled={estado !== 'pronta'}>Derrubar tudo de novo</button>
+        </p>
+      )}
     </>
   )
 }
