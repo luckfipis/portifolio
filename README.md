@@ -4,7 +4,7 @@
 
 ![Capa do portfólio](public/capa.png)
 
-Meu portfólio. Os projetos principais nasceram dos lugares onde trabalhei: expedição, entregas e venda de seguros.
+Meu portfólio. Os projetos principais nasceram dos lugares onde trabalhei: expedição, estoque, entregas e venda de seguros.
 
 ## Como foi feito
 

@@ -9,7 +9,7 @@ export const EXPERIENCIA = [
     empresa: 'Belieze Modas',
     periodo: '2018 a 2024',
     feito: 'Atendia os clientes pelo WhatsApp, cuidava do estoque e montava as rotas de entrega, com vários pedidos ao mesmo tempo.',
-    virou: ['rastreio', 'api'],
+    virou: ['bipe', 'rastreio', 'api'],
   },
   {
     cargo: 'Líder de produtos financeiros',

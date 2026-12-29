@@ -1,3 +1,5 @@
+import bipe1 from './imagens/bipe-1.webp'
+import bipe2 from './imagens/bipe-2.webp'
 import expedicao1 from './imagens/expedicao-1.webp'
 import expedicao2 from './imagens/expedicao-2.webp'
 import expedicao3 from './imagens/expedicao-3.webp'
@@ -33,6 +35,21 @@ export interface Projeto {
 
 /** Projeto novo: imagens em src/imagens e mais um item no começo desta lista. */
 export const PRINCIPAIS: Projeto[] = [
+  {
+    id: 'bipe',
+    nome: 'Bipe, contagem de estoque',
+    origem: 'Cuidei do estoque de uma loja de roupas por seis anos.',
+    resumo: 'Você lê os códigos de barras com a câmera do celular, e ele mostra o que falta e o que sobra em relação ao sistema.',
+    decisao: 'A câmera vê o mesmo código várias vezes por segundo. Para não contar repetido, o produto precisa sair da frente antes de valer de novo.',
+    tecnologias: ['React', 'TypeScript', 'WebAssembly', 'Vitest'],
+    cor: '#17605a',
+    telas: [
+      { rotulo: 'Lendo', imagem: bipe1, descricao: 'Uma prateleira de papelaria sendo contada. Ao lado, um coletor com a câmera ligada lê um código de barras.' },
+      { rotulo: 'Diferenças', imagem: bipe2, descricao: 'Faltam 3 itens e sobra 1 na Papelaria. Uma caneca da Cozinha estava na prateleira errada.' },
+    ],
+    codigo: `${GITHUB}/estoque-bipe`,
+    site: `${SITE}/estoque-bipe/`,
+  },
   {
     id: 'expedicao',
     nome: 'Painel de expedição',
