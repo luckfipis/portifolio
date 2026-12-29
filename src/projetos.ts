@@ -37,7 +37,7 @@ export const PRINCIPAIS: Projeto[] = [
     id: 'expedicao',
     nome: 'Painel de expedição',
     origem: 'Do meu trabalho com expedição, num centro de distribuição.',
-    resumo: 'Caminhão sai na hora marcada, com ou sem o pedido. O painel mostra quais estão para perder a saída, e a equipe começa por eles.',
+    resumo: 'O painel mostra quais pedidos estão quase perdendo o caminhão, para a equipe separar esses primeiro.',
     decisao: 'Não guardo se o pedido está atrasado, porque isso muda a cada minuto. O painel calcula na hora, e nos testes eu escolho o horário que quiser.',
     tecnologias: ['React', 'TypeScript', 'Vitest'],
     cor: '#0f3557',
