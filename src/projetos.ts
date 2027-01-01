@@ -10,6 +10,8 @@ import rastreio2 from './imagens/rastreio-2.webp'
 import rastreio3 from './imagens/rastreio-3.webp'
 import seguro1 from './imagens/seguro-1.webp'
 import seguro2 from './imagens/seguro-2.webp'
+import virada1 from './imagens/virada-1.webp'
+import virada2 from './imagens/virada-2.webp'
 
 const GITHUB = 'https://github.com/luckfipis'
 const SITE = 'https://luckfipis.github.io'
@@ -37,6 +39,21 @@ export interface Projeto {
 
 /** Projeto novo: imagens em src/imagens e mais um item no começo desta lista. */
 export const PRINCIPAIS: Projeto[] = [
+  {
+    id: 'virada',
+    nome: 'Virada, tarefas do turno',
+    origem: 'Trabalho num centro de distribuição. Quando o turno acaba, tem tarefa que ainda não acabou.',
+    resumo: 'Você arrasta os cartões durante o dia. Na hora de ir embora, ele monta o resumo para o próximo turno, com o que parou e por quê.',
+    decisao: 'Arrastar não pode ser o único jeito. O quadro também funciona pelo teclado, e dá para abrir a tarefa e escolher a coluna.',
+    tecnologias: ['React', 'TypeScript', 'dnd-kit', 'Vitest'],
+    cor: '#6d1433',
+    telas: [
+      { rotulo: 'Arrastando', imagem: virada1, descricao: 'Um quadro bordô com quatro colunas de cartões coloridos. Um cartão verde está sendo levado para a coluna Fazendo.' },
+      { rotulo: 'Passagem', imagem: virada2, descricao: 'O resumo para o turno seguinte, com as duas tarefas paradas em primeiro lugar e um recado sobre a chave.' },
+    ],
+    codigo: `${GITHUB}/quadro-turno`,
+    site: `${SITE}/quadro-turno/`,
+  },
   {
     id: 'metas',
     nome: 'Na Medida, metas da loja',

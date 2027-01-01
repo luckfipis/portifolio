@@ -23,7 +23,7 @@ export const EXPERIENCIA = [
     empresa: 'Mercado Livre',
     periodo: '2026 até hoje',
     feito: 'Recebo, faço a triagem e despacho produtos num centro de distribuição, com meta de prazo e de qualidade.',
-    virou: ['expedicao'],
+    virou: ['virada', 'expedicao'],
   },
 ]
 

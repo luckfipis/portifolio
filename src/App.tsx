@@ -39,7 +39,7 @@ export function App() {
         <section id="projetos" aria-labelledby="titulo-projetos">
           <div className="largura abre-projetos">
             <h2 id="titulo-projetos">Fiz esses pensando nos lugares onde trabalhei</h2>
-            <p>Dá para usar cinco deles aqui na página. O outro é uma API, então coloquei exemplos do que ela responde.</p>
+            <p>Dá para usar seis deles aqui na página. O outro é uma API, então coloquei exemplos do que ela responde.</p>
           </div>
           {PRINCIPAIS.map((p) => (
             <article className="projeto" id={p.id} key={p.id} style={{ background: p.cor }}>
